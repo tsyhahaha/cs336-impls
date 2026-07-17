@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Each assignment is a self-contained uv project. Run its own tests inside it.
+# Add assignments to the matrix as you start working on them.
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        assignment:
+          - assignment1-basics
+          # - assignment2-systems
+          # - assignment3-scaling
+          # - assignment4-data
+          # - assignment5-alignment
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+
+      - name: Sync assignment
+        working-directory: ${{ matrix.assignment }}
+        run: uv sync
+
+      - name: Tests
+        working-directory: ${{ matrix.assignment }}
+        run: uv run pytest

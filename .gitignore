@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Environments
+.venv/
+venv/
+.env
+
+# uv
+# (uv.lock IS committed on purpose for reproducibility)
+
+# Tooling caches
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ML data / artifacts (large; do not commit)
+data/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.npy
+*.npz
+checkpoints/
+outputs/
+runs/
+wandb/
+
+# Datasets commonly used in CS336
+*.txt.gz
+TinyStories*/
+owt*/
+*.warc*
+
+# Search tool artifact
+request_output.log
+
+# Editor
+.vscode/
+.idea/
+.DS_Store

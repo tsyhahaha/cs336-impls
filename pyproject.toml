@@ -1,0 +1,42 @@
+[project]
+name = "cs336-hw-impl"
+version = "0.1.0"
+description = "From-scratch implementations of the Stanford CS336 assignments."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+# ---------------------------------------------------------------------------
+# NOTE: each `assignmentX-*/` folder is a SELF-CONTAINED official CS336 repo
+# with its own pyproject.toml, uv.lock, Python pin, and build backend.
+# Work inside each assignment folder (`cd assignment1-basics && uv run pytest`).
+#
+# This root project is intentionally NOT a uv workspace, so it never fights
+# with the per-assignment locks/versions. It only holds repo-level docs and
+# an OPTIONAL shared helper package (`cs336_common`) you may import if you
+# choose to. Do NOT put graded/from-scratch code in cs336_common.
+# ---------------------------------------------------------------------------
+
+# Root-only dev tooling (optional convenience for editing docs/scripts).
+[dependency-groups]
+dev = [
+    "ruff>=0.6",
+    "pre-commit>=3.7",
+]
+
+# ---------------------------------------------------------------------------
+# Root-level formatting only. Each assignment has its OWN ruff config that
+# takes precedence when you run tools inside that folder.
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# Only lint root-level helper code; assignments manage themselves.
+include = ["cs336_common/**/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+docstring-code-format = true
